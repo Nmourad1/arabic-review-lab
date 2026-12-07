@@ -1,0 +1,92 @@
+{
+  "trainSize": 12000,
+  "testSize": 3000,
+  "stretchedChanged": 3000,
+  "seed": 42,
+  "scores": {
+    "baseline": {
+      "clean": {
+        "macroF1": 0.333333,
+        "matrix": [
+          [
+            1500,
+            0
+          ],
+          [
+            1500,
+            0
+          ]
+        ]
+      },
+      "stretched": {
+        "macroF1": 0.333333,
+        "matrix": [
+          [
+            1500,
+            0
+          ],
+          [
+            1500,
+            0
+          ]
+        ]
+      }
+    },
+    "words": {
+      "clean": {
+        "macroF1": 0.908,
+        "matrix": [
+          [
+            1363,
+            137
+          ],
+          [
+            139,
+            1361
+          ]
+        ]
+      },
+      "stretched": {
+        "macroF1": 0.859584,
+        "matrix": [
+          [
+            1326,
+            174
+          ],
+          [
+            247,
+            1253
+          ]
+        ]
+      }
+    },
+    "characters": {
+      "clean": {
+        "macroF1": 0.893321,
+        "matrix": [
+          [
+            1356,
+            144
+          ],
+          [
+            176,
+            1324
+          ]
+        ]
+      },
+      "stretched": {
+        "macroF1": 0.888314,
+        "matrix": [
+          [
+            1352,
+            148
+          ],
+          [
+            187,
+            1313
+          ]
+        ]
+      }
+    }
+  }
+}
