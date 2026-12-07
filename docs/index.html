@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare two machine-learning models for Arabic hotel review sentiment, and see how they handle stretched spelling.">
+  <title>Arabic Review Lab</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="model.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-content">
+      <a class="brand" href="#top"><span lang="ar" class="brand-mark">ر</span> Arabic Review Lab</a>
+      <nav aria-label="Main navigation"><a href="#demo">Demo</a><a href="#results">Results</a></nav>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <div>
+        <p class="kicker">ARABIC SENTIMENT ANALYSIS</p>
+        <h1 id="title">Can a model read<br class="wide-break"> stretched spelling?</h1>
+        <p class="intro">Two models read Arabic hotel reviews. One learns words and phrases. The other learns fragments of words. See what happens when the same review is written with extra letters.</p>
+      </div>
+      <div class="spelling" aria-label="Stretched spelling example">
+        <p>Regular spelling</p>
+        <span class="spelling-word" lang="ar" dir="rtl">جميل</span>
+        <div class="spelling-arrow" aria-hidden="true">↓</div>
+        <span class="spelling-word" lang="ar" dir="rtl">جم<span>ييي</span>ل</span>
+        <p>Stretched spelling</p>
+      </div>
+    </section>
+
+    <div class="workbench">
+      <section id="demo" class="card demo" aria-labelledby="demo-title">
+        <h2 id="demo-title">Try a review</h2>
+        <p class="section-note">Type an Arabic hotel review or pick an example.</p>
+        <div class="examples" aria-label="Example reviews">
+          <button type="button" data-example="positive" aria-pressed="true">Positive</button>
+          <button type="button" data-example="negative" aria-pressed="false">Negative</button>
+          <button type="button" data-example="mixed" aria-pressed="false">Mixed</button>
+        </div>
+        <form id="review-form">
+          <label class="sr-only" for="review">Arabic hotel review</label>
+          <textarea id="review" lang="ar" dir="rtl" maxlength="700" spellcheck="false" required>الغرفة نظيفة والخدمة ممتازة، أنصح بهذا الفندق.</textarea>
+          <div class="demo-actions">
+            <button type="submit" class="primary">Compare predictions <span aria-hidden="true">↗</span></button>
+            <label class="toggle"><input type="checkbox" id="stretch"> Stretch the spelling</label>
+          </div>
+          <p id="stretched-preview" class="stretched-preview" lang="ar" dir="rtl" hidden></p>
+        </form>
+        <p id="status" class="status" role="status"></p>
+        <div id="predictions" class="predictions" aria-live="polite"></div>
+        <noscript><p>Enable JavaScript to compare the trained models.</p></noscript>
+      </section>
+
+      <section id="results" class="card results" aria-labelledby="results-title">
+        <h2 id="results-title">How well did they do?</h2>
+        <p class="section-note" id="test-summary">Macro-F1 on held-out Arabic hotel reviews.</p>
+        <div id="chart" class="chart"></div>
+        <p id="finding" class="finding" hidden></p>
+        <details>
+          <summary>How the experiment works</summary>
+          <p>Both models use Naive Bayes. The words model counts individual words and pairs. The characters model counts fragments of three or four letters within a word. Macro-F1 gives positive and negative reviews equal weight.</p>
+          <p>The test set is evaluated twice. In the second pass, an extra two copies of one middle letter are added to every third eligible word. This simulated change tests one kind of spelling variation.</p>
+        </details>
+      </section>
+    </div>
+
+    <footer class="site-footer">
+      <span>Trained on hotel reviews. The models choose positive or negative, including for mixed reviews.</span>
+      <a href="https://huggingface.co/datasets/dralsarrani/AraReview">AraReview dataset ↗</a>
+    </footer>
+  </main>
+</body>
+</html>
